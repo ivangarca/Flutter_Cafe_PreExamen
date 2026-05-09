@@ -27,48 +27,49 @@ class MainViewModel extends ChangeNotifier {
     // No fa res
   }
 
-  void clickCurtNeteja() {
-    String txt = "Neteja Curta ...";
-    if (_estatGeneralApp.modeEco) {
-      txt = txt + "\nNo netegis més per saltarta la norma";
+  void clickCurt(CoffeeKey key) {
+    String mensaje = "";
+
+    if (key.isBeguda) {
+      // llama al boolean del model del enum
+      if (key.label == "Expresso") {
+        mensaje = "Servint Expresso normal";
+      } else {
+        mensaje = "Servint Americano normal";
+      }
+      //mensaje = (key == CoffeeKey.cafeCurt)
+      //  ? "Servimt Expresso normal"
+      // : "Servimt Americano normal";
+    } else {
+      // Si no es beguda, es Neteja (según tu Enum)
+      mensaje = "Fent Neteja curta";
     }
-    _estatGeneralApp = _estatGeneralApp.copyWith(missatgePantalla: txt);
+    _estatGeneralApp = _estatGeneralApp.copyWith(missatgePantalla: mensaje);
     notifyListeners();
   }
 
-  void clickLlargNeteja() {
-    String txt = (_estatGeneralApp.modeEco)
-        ? "No malgastis aigua!!!"
-        : "Neteja llarga...";
-    _estatGeneralApp = _estatGeneralApp.copyWith(missatgePantalla: txt);
-    notifyListeners();
-  }
+  void clickLargo(CoffeeKey key) {
+    String mensaje = "";
 
-  void clickCurtExpresso() {
-    _estatGeneralApp = _estatGeneralApp.copyWith(
-      missatgePantalla: "Preparant Expresso.",
-    );
-    notifyListeners();
-  }
+    if (key.isBeguda) {
+      if (key.label == "Expresso") {
+        mensaje = "Servint Expresso doble";
+      } else {
+        mensaje = "Servint Americano doble";
+      }
+    } else {
+      if (_estatGeneralApp.modeEco) {
+        mensaje = "ESTALVIA AGUA";
+      } else {
+        mensaje = "Fent neteja llarga";
+      }
+      // Lógica especial de Neteja + Modo Eco
+      //mensaje = _estatGeneralApp.modeEco
+          //? "ESTALVIA AGUA"
+          //: "fent neteja llarga";
+    }
 
-  void clickLlargExpresso() {
-    _estatGeneralApp = _estatGeneralApp.copyWith(
-      missatgePantalla: "Doble dosi d'Expresso.",
-    );
-    notifyListeners();
-  }
-
-  void clickCurtAmericano() {
-    _estatGeneralApp = _estatGeneralApp.copyWith(
-      missatgePantalla: "Preparant Americano.",
-    );
-    notifyListeners();
-  }
-
-  void clickLlargAmericano() {
-    _estatGeneralApp = _estatGeneralApp.copyWith(
-      missatgePantalla: "Doble dosi d'Americano.",
-    );
+    _estatGeneralApp = _estatGeneralApp.copyWith(missatgePantalla: mensaje);
     notifyListeners();
   }
 }

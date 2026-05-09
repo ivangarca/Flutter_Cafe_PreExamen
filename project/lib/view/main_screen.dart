@@ -5,11 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../viewmodel/main_viewmodel.dart';
 import '../view/side_menu.dart';
+import '../model/coffe_model.dart'; // Asegúrate de importar el archivo donde esté tu enum CoffeeKey
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
 
-  final String nomAlumne = "AlumneRandom";
+  final String nomAlumne = "Ivan Garcia ";
 
   @override
   Widget build(BuildContext context) {
@@ -43,24 +44,20 @@ class MainScreen extends StatelessWidget {
                           alFerClic: () {
                             vm.clickCurtModeEco();
                           },
-                          alFerClicLlarg:
-                              (
-                                // Que està rebent la funció Realment
-                              ) {
-                                vm.clickCurtModeEco(
-                                  // Que li vull passar al viewmodel.
-                                ); // Si torna void, aquí s'acaba.
-                              },
+                          alFerClicLlarg: () {
+                            vm.clickLlargModeEco(); // Corregido: antes llamaba a clickCurtModeEco aquí dentro
+                          },
                           colorFons: vm.estatGeneralApp.color4,
                           colorText: vm.estatGeneralApp.color5,
                         ),
                         BotoCustom(
                           text: "Neteja",
                           alFerClic: () {
-                            vm.clickCurtNeteja();
+                            // Usamos la nueva lógica genérica pasando el Enum
+                            vm.clickCurt(CoffeeKey.neteja);
                           },
                           alFerClicLlarg: () {
-                            vm.clickLlargNeteja();
+                            vm.clickLargo(CoffeeKey.neteja);
                           },
                           colorFons: Colors.blue,
                           colorText: Colors.white,
@@ -68,19 +65,19 @@ class MainScreen extends StatelessWidget {
                         BotoCustom(
                           text: "Expresso",
                           alFerClic: () {
-                            vm.clickCurtExpresso();
+                            vm.clickCurt(CoffeeKey.cafeCurt);
                           },
                           alFerClicLlarg: () {
-                            vm.clickLlargExpresso();
+                            vm.clickLargo(CoffeeKey.cafeCurt);
                           },
                         ),
                         BotoCustom(
                           text: "Americano",
                           alFerClic: () {
-                            vm.clickCurtAmericano();
+                            vm.clickCurt(CoffeeKey.cafeLlarg);
                           },
                           alFerClicLlarg: () {
-                            vm.clickLlargAmericano();
+                            vm.clickLargo(CoffeeKey.cafeLlarg);
                           },
                         ),
                       ],
