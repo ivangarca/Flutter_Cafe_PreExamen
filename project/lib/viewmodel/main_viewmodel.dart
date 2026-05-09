@@ -10,65 +10,56 @@ class MainViewModel extends ChangeNotifier {
   // Per estàndards de desacoblament model-viewmodel
   // és millor que el constructor rebi les classes d'estats, no que les crei.
   // creem les instancies d'estat al main.
-  MainViewModel(this._estatGeneralApp); //{}
-
-  // FUNCIONS DE LA LÒGICA.
-  void clickCurtModeEco() {
-    final Color color5Tmp = _estatGeneralApp.color5;
+  MainViewModel(this._estatGeneralApp);
+  // Mantenemos esta aparte porque su lógica es de colores, no de mensajes
+  void clickCurtModoEco() {
+    final Color colorTmp4 = _estatGeneralApp.color4;
     _estatGeneralApp = _estatGeneralApp.copyWith(
-      modeEco: !_estatGeneralApp.modeEco,
-      color5: _estatGeneralApp.color4,
-      color4: color5Tmp,
+      modeEco:
+          !_estatGeneralApp.modeEco, // Corregido: para que cambie de on/off
+      color4: _estatGeneralApp.color5,
+      color5: colorTmp4,
     );
     notifyListeners();
   }
 
-  void clickLlargModeEco() {
-    // No fa res
+  void clickLargoModoEco() {
+    // no hace nada
   }
+  // MÉTODO UNIFICADO: CLICK CORTO
+  void clickCurt(CoffeeKey key) {
+    String mensaje = "";
 
-  void clickCurtNeteja() {
-    String txt = "Neteja Curta ...";
-    if (_estatGeneralApp.modeEco) {
-      txt = txt + "\nNo netegis més per saltarta la norma";
+    if (key.isBeguda) {
+      // Si es beguda, diferenciamos entre Curt (Expresso) y Llarg (Americano)
+      mensaje = (key == CoffeeKey.cafeCurt)
+          ? "Servimt Expresso normal"
+          : "Servimt Americano normal";
+    } else {
+      // Si no es beguda, es Neteja (según tu Enum)
+      mensaje = "Fent Neteja curta";
     }
-    _estatGeneralApp = _estatGeneralApp.copyWith(missatgePantalla: txt);
+
+    _estatGeneralApp = _estatGeneralApp.copyWith(missatgePantalla: mensaje);
     notifyListeners();
   }
 
-  void clickLlargNeteja() {
-    String txt = (_estatGeneralApp.modeEco)
-        ? "No malgastis aigua!!!"
-        : "Neteja llarga...";
-    _estatGeneralApp = _estatGeneralApp.copyWith(missatgePantalla: txt);
-    notifyListeners();
-  }
+  // MÉTODO UNIFICADO: CLICK LARGO
+  void clickLargo(CoffeeKey key) {
+    String mensaje = "";
 
-  void clickCurtExpresso() {
-    _estatGeneralApp = _estatGeneralApp.copyWith(
-      missatgePantalla: "Preparant Expresso.",
-    );
-    notifyListeners();
-  }
+    if (key.isBeguda) {
+      mensaje = (key == CoffeeKey.cafeCurt)
+          ? "ExpressoDoble"
+          : "Americano Doble";
+    } else {
+      // Lógica especial de Neteja + Modo Eco
+      mensaje = _estatGeneralApp.modeEco
+          ? "ESTALVIA AGUA"
+          : "fent neteja llarga";
+    }
 
-  void clickLlargExpresso() {
-    _estatGeneralApp = _estatGeneralApp.copyWith(
-      missatgePantalla: "Doble dosi d'Expresso.",
-    );
-    notifyListeners();
-  }
-
-  void clickCurtAmericano() {
-    _estatGeneralApp = _estatGeneralApp.copyWith(
-      missatgePantalla: "Preparant Americano.",
-    );
-    notifyListeners();
-  }
-
-  void clickLlargAmericano() {
-    _estatGeneralApp = _estatGeneralApp.copyWith(
-      missatgePantalla: "Doble dosi d'Americano.",
-    );
+    _estatGeneralApp = _estatGeneralApp.copyWith(missatgePantalla: mensaje);
     notifyListeners();
   }
 }
